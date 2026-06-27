@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glam Beauty Studio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fff5f8;
+      color: #333;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80")
+        no-repeat center center/cover;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 48px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 20px 30px;
+      border-radius: 12px;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 34px;
+      margin-bottom: 35px;
+      color: #d63384;
+    }
+
+    /* CARDS */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .card {
+      width: 300px;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      padding: 15px 10px 8px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    .card p {
+      padding: 0 15px 15px;
+      font-size: 15px;
+      color: #666;
+    }
+
+    .card button {
+      margin-bottom: 20px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 8px;
+      background: #d63384;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background: #b0256d;
+    }
+
+    /* GALLERY SECTION */
+    #displayArea {
+      display: none;
+      padding-top: 20px;
+    }
+
+    .gallery-title {
+      font-size: 34px;
+      color: #d63384;
+      margin-bottom: 35px;
+    }
+
+    .gallery-card {
+      width: 260px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+
+    .gallery-card:hover {
+      transform: scale(1.04);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .gallery-card h4 {
+      padding: 14px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #d63384;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: 50px;
+      font-size: 15px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 34px;
+      }
+
+      .section h2,
+      .gallery-title {
+        font-size: 28px;
+      }
+
+      .card,
+      .gallery-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Glam Beauty Studio 💄</h1>
+  </header>
+
+  <!-- MAIN SERVICES -->
+  <section class="section">
+    <h2>Our Makeup Services</h2>
+
+    <div class="cards">
+      <!-- BRIDAL -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" alt="Bridal Makeup">
+        <h3>Bridal Makeup</h3>
+        <p>Elegant bridal styles for weddings and special ceremonies.</p>
+        <button onclick="showGallery('bridal')">View Bridal Looks</button>
+      </div>
+
+      <!-- PARTY -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1498843053639-170ff2122f35?auto=format&fit=crop&w=900&q=80" alt="Party Makeup">
+        <h3>Party Makeup</h3>
+        <p>Trendy and glamorous party looks for events and celebrations.</p>
+        <button onclick="showGallery('party')">View Party Looks</button>
+      </div>
+
+      <!-- PROFESSIONAL -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=900&q=80" alt="Professional Makeup">
+        <h3>Professional Makeup</h3>
+        <p>Refined makeup styles for shoots, office, and professional events.</p>
+        <button onclick="showGallery('professional')">View Professional Looks</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY DISPLAY AREA -->
+  <section id="displayArea" class="section"></section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Glam Beauty Studio | All Rights Reserved
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const galleries = {
+      bridal: `
+        <h2 class="gallery-title">Bridal Makeup Gallery 💍</h2>
+        <div class="cards">
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80" alt="Traditional Bridal Look">
+            <h4>Traditional Bridal Look</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="HD Bridal Makeup">
+            <h4>HD Bridal Makeup</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Modern Glam Bride">
+            <h4>Modern Glam Bridal</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80" alt="Reception Bride">
+            <h4>Reception Bridal Look</h4>
+          </div>
+        </div>
+      `,
+
+      party: `
+        <h2 class="gallery-title">Party Makeup Gallery 🎉</h2>
+        <div class="cards">
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=900&q=80" alt="Smokey Eye Look">
+            <h4>Smokey Eye Look</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=900&q=80" alt="Night Glam Makeup">
+            <h4>Glam Night Makeup</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=900&q=80" alt="Bold Lip Style">
+            <h4>Bold Lip Style</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=900&q=80" alt="Soft Glow Look">
+            <h4>Soft Glow Look</h4>
+          </div>
+        </div>
+      `,
+
+      professional: `
+        <h2 class="gallery-title">Professional Makeup Gallery 💼</h2>
+        <div class="cards">
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Corporate Look">
+            <h4>Corporate Look</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80" alt="Photoshoot Makeup">
+            <h4>Photoshoot Makeup</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?auto=format&fit=crop&w=900&q=80" alt="Editorial Glam">
+            <h4>Editorial Glam</h4>
+          </div>
+
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Studio Style">
+            <h4>Studio Style</h4>
+          </div>
+        </div>
+      `
+    };
+
+    function showGallery(type) {
+      const area = document.getElementById("displayArea");
+      area.innerHTML = galleries[type];
+      area.style.display = "block";
+      area.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>
